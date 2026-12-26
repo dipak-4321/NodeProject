@@ -10,6 +10,7 @@ const app = express()
 app.listen(8080,console.log('server is running'))
 
 app.use(morgan("dev"))
+app.use(express.static('view'))
 
 app.get('/',(req,res)=>{
     res.status(200).send("sucess")
