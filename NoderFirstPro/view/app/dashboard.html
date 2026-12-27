@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+     href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+     rel="stylesheet"
+    />
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="h-screen bg-slate-900 text-white">
+
+        <aside style="width: 250px; transition: 0.5s;" id="menu" 
+            class="fixed bg-linear-to-r from-cyan-500 to-blue-500 h-full left-0 top-0 overflow-hidden">
+            <div class=" h-50 flex flex-col gap-1 items-center pt-7">
+                <img class=" h-22 w-22 rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbZ0WFrgDfCi0quSSO2usQ032wzQ1AjvHpBJE3m4e15g&s=10" alt="">
+                <p class="font-semibold text-lg">Dipak Sah</p>
+                <p class="font-light text-sm">dipaksah12345@gmail.com</p>
+            </div> 
+
+            <div class="flex flex-col items-center gap-4">
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-dashboard-fill"></i> Dashboard</button>
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-apps-2-add-fill"></i> App</button>
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-history-line"></i> History</button>
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-logout-circle-r-line"></i> Logout</button>
+            </div>
+        </aside>
+
+        <section class="" style="margin-left: 250px; transition: 0.5s;" > 
+           <nav class="bg-white w-full h-17 flex justify-between items-center px-3">
+                <div class="flex justify-center items-center gap-2 text-2xl text-violet-600">
+                  <i  class="ri-contrast-2-fill"></i>
+                  <h1>Filemoon</h1>
+                </div>
+                <div>
+                    <button
+                     class="bg-gray-300 h-10 px-4 hover:bg-gray-400 active:scale-105 text-2xl text-black rounded active:scale-105 ">
+                     <i class="ri-logout-circle-r-line"></i>
+                    </button>
+                    <button
+                     onclick="toggleMenu()"
+                     class="bg-gray-300 h-10 px-4 hover:bg-gray-400 active:scale-105 text-2xl text-black rounded active:scale-105 ">
+                     <i class="ri-menu-2-fill"></i>
+                    </button>
+                </div>
+           </nav>
+           <div class="p-4 space-y-3 ">
+                <div>Dashboard</div>
+                <div class="grid grid-cols-4 gap-4 px-3">
+                    <div class="h-31 w-55 bg-white rounded-xl text-black flex flex-col items-center justify-center relative overflow-hidden">
+                        <h1 class="text-lg text-gray-500 font-semibold">Videos</h1>
+                        <p class="text-4xl font-bold">2345</p>
+                        <div class="flex justify-center items-center text-3xl text-white h-22 w-22 bg-[linear-gradient(114deg,_#fccb90,_#d57eeb,_hsl(332.3,_74.39065266027436%,_53.01795576983298%))] rounded-full absolute -left-5 ">
+                            <i class="ri-live-line"></i>
+                        </div>
+                    </div>
+                    <div class="h-31 w-55 bg-white rounded-xl text-black flex flex-col items-center justify-center relative overflow-hidden">
+                        <h1 class="text-lg text-gray-500 font-semibold">Musics</h1>
+                        <p class="text-4xl font-bold">6445</p>
+                        <div class="flex justify-center items-center text-3xl text-white h-22 w-22 bg-[linear-gradient(41deg,_#fbc2eb,_#a6c1ee,_hsl(179.7,_62.28717224906011%,_47.32684174296804%))] rounded-full absolute -left-5 ">
+                            <i class="ri-file-music-line"></i>
+                        </div>
+                    </div>
+                    <div class="h-31 w-55 bg-white rounded-xl text-black flex flex-col items-center justify-center relative overflow-hidden">
+                        <h1 class="text-lg text-gray-500 font-semibold">Images</h1>
+                        <p class="text-4xl font-bold">9945</p>
+                        <div class="flex justify-center items-center text-3xl text-white h-22 w-22 bg-[linear-gradient(56deg,_#667eea,_#764ba2)] rounded-full absolute -left-5 ">
+                          <i class="ri-multi-image-line"></i>
+                        </div>
+                    </div>
+                    <div class="h-31 w-55 bg-white rounded-xl text-black flex flex-col items-center justify-center relative overflow-hidden">
+                        <h1 class="text-lg text-gray-500 font-semibold">PDF</h1>
+                        <p class="text-4xl font-bold">245</p>
+                        <div style="background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);"  class="flex justify-center items-center text-white text-3xl h-22 w-22 rounded-full absolute -left-5 ">
+                            <i class="ri-file-pdf-2-line"></i>
+                        </div>
+                    </div>
+                    <div class=" col-span-2  bg-white rounded-xl text-black p-3 relative overflow-hidden">
+                            <h1 class="text-2xl font-semibold">RecentFiles</h1>
+                    </div> 
+                    <div class="h-31 col-span-2 bg-white rounded-xl text-black flex flex-col items-center justify-center relative overflow-hidden">
+                        <h1 class="text-lg text-gray-500 font-semibold">Recent Share</h1>
+                        <p class="text-4xl font-bold">245</p>
+                        <div style="background-image: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);"  class="flex justify-center items-center text-white text-3xl h-22 w-22 rounded-full absolute -left-5 ">
+                            <i class="ri-history-line"></i>
+                        </div>
+                    </div> 
+                </div>
+           </div>
+           
+        </section>
+
+    </div>
+    <script src="../js/app.js"></script>
+</body>
+</html>
