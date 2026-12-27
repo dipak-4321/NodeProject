@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+     href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+     rel="stylesheet"
+    />
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="h-screen bg-slate-900 text-white">
+
+        <aside style="width: 250px; transition: 0.5s;" id="menu" 
+            class="fixed bg-linear-to-r from-cyan-500 to-blue-500 h-full left-0 top-0 overflow-hidden">
+            <div class=" h-50 flex flex-col gap-1 items-center pt-7">
+                <img class=" h-22 w-22 rounded-full" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbZ0WFrgDfCi0quSSO2usQ032wzQ1AjvHpBJE3m4e15g&s=10" alt="">
+                <p class="font-semibold text-lg">Dipak Sah</p>
+                <p class="font-light text-sm">dipaksah12345@gmail.com</p>
+            </div> 
+
+            <div class="flex flex-col items-center gap-4">
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-dashboard-fill"></i> Dashboard</button>
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-apps-2-add-fill"></i> App</button>
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-history-line"></i> History</button>
+                <button class="bg-green-400 hover:bg-green-500 active:scale-105  py-2 w-32 rounded"><i class="ri-logout-circle-r-line"></i> Logout</button>
+            </div>
+        </aside>
+
+        <section class="" style="margin-left: 250px; transition: 0.5s;" > 
+           <nav class="bg-white w-full h-17 flex justify-between items-center px-3">
+                <div class="flex justify-center items-center gap-2 text-2xl text-violet-600">
+                  <i  class="ri-contrast-2-fill"></i>
+                  <h1>Filemoon</h1>
+                </div>
+                <div>
+                    <button
+                     class="bg-gray-300 h-10 px-4 hover:bg-gray-400 active:scale-105 text-2xl text-black rounded active:scale-105 ">
+                     <i class="ri-logout-circle-r-line"></i>
+                    </button>
+                    <button
+                     onclick="toggleMenu()"
+                     class="bg-gray-300 h-10 px-4 hover:bg-gray-400 active:scale-105 text-2xl text-black rounded active:scale-105 ">
+                     <i class="ri-menu-2-fill"></i>
+                    </button>
+                </div>
+           </nav>
+           <div class="p-4 space-y-3 ">
+                <div class="text-2xl">Files</div>
+                <div class="w-full">
+                    <table class="w-full">
+                        <tr class="bg-purple-700 text-left ">
+                            <th class="p-3 pl-6">Filename</th>
+                            <th>Email</th>
+                            <th>DateTime</th>
+                            <th>Action</th>
+
+                        </tr>
+                        <tr class="text-left bg-white text-gray-400 border-b border-gray-200">
+                            <td class="h-13 pl-6 ">Holi video</td>
+                            <td>don1233@gmail.com</td>
+                            <td>2027 jan 02</td>
+                            <td class="flex items-center my-2 gap-4 w-18">
+                                <div class="py-1 px-2 text-white rounded bg-rose-400 hover:bg-rose-500">
+                                    <i class="ri-delete-bin-line"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="text-left bg-white text-gray-400 border-b border-gray-200">
+                            <td class="h-13 pl-6 ">Holi video</td>
+                            <td>don1233@gmail.com</td>
+                            <td>2027 jan 02</td>
+                            <td class="flex items-center my-2 gap-4 w-18">
+                                <div class="py-1 px-2 text-white rounded bg-rose-400 hover:bg-rose-500">
+                                    <i class="ri-delete-bin-line"></i>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="text-left bg-white text-gray-400 border-b border-gray-200">
+                            <td class="h-13 pl-6 ">Holi video</td>
+                            <td>don1233@gmail.com</td>
+                            <td>2027 jan 02</td>
+                            <td class="flex items-center my-2 gap-4 w-18">
+                                <div class="py-1 px-2 text-white rounded bg-rose-400 hover:bg-rose-500">
+                                    <i class="ri-delete-bin-line"></i>
+                                </div>
+                            </td>
+                        </tr>
+
+                        
+                    </table>
+                </div>
+
+           </div>
+           
+        </section>
+
+    </div>
+    <script src="../js/app.js"></script>
+</body>
+</html>
