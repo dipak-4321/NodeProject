@@ -1,4 +1,6 @@
 const {Schema , model} = require("mongoose")
+const bcrypt = require('bcrypt')
+
 const productSchema = new Schema({
     fullname : {
         type : String,
@@ -32,6 +34,11 @@ productSchema.pre('save',async function(){
     if(count > 0){
         throw new Error("Email already exist")
     }
+})
+
+productSchema.pre('save',async function(){
+    const encryptedPassword = await bcrypt.hash(this.password.toString(),12)
+    this.password = encryptedPassword
 })
 
 const ProductModel = model("Product" , productSchema)
