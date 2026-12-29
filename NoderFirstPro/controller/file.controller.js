@@ -1,5 +1,5 @@
 const FileModel = require("../model/file.model");
-
+const fs = require("fs");
 const ProductModel = require("../model/user.model");
 
 const createFile = async (req,res)=>{
@@ -30,9 +30,24 @@ const fetchFile = async (req, res)=>{
     }
 }
 
+const deleteFile = async (req,res)=>{
+    try{
+        const {id} = req.params
+        const fileDetails = await FileModel.findByIdAndDelete(id)
 
+        if(!fileDetails){
+            return res.status(404).json({message : 'File not Found'})
+        }
+
+        fs.unlinkSync(fileDetails.path)
+        res.status(200).json(fileDetails)
+        }catch(err){
+        res.status(500).json({message : err.message})    
+        }
+}
 
 module.exports = {
     createFile,
-    fetchFile
+    fetchFile,
+    deleteFile
 }
