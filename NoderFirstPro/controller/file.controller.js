@@ -1,11 +1,13 @@
 const FileModel = require("../model/file.model");
-const fs = require("fs")
+
+const ProductModel = require("../model/user.model");
 
 const createFile = async (req,res)=>{
     try{
         const file = req.file
+        console.log(file)
         const payload = {
-            path : (file.destination + file.originalname),
+            path : (file.destination + file.filename),
             size : file.size,
             filename : file.originalname,
             type : file.mimetype.split("/")[0]
@@ -17,6 +19,20 @@ const createFile = async (req,res)=>{
         res.status(500).json({message : err.message})
     }
 }
+
+const fetchFile = async (req, res)=>{
+    try{
+        const data = await FileModel.find()
+        res.status(200).json(data)
+    }
+    catch(err){
+        res.status(500).json({message : err.message})
+    }
+}
+
+
+
 module.exports = {
-    createFile
+    createFile,
+    fetchFile
 }

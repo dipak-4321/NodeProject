@@ -22,7 +22,7 @@ const upload = multer({storage : storage})
 
 const morgan = require('morgan')
 const { signup, login } = require('./controller/user.controller')
-const { createFile } = require('./controller/file.controller')
+const { createFile, fetchFile,  } = require('./controller/file.controller')
 const app = express()
 app.listen(8080,console.log('server is running'))
 
@@ -34,3 +34,4 @@ app.use(express.urlencoded({extended : false}))
 app.post('/signup', signup)
 app.post('/login', login)
 app.post('/file',upload.single('file'),createFile)
+app.get('/file',fetchFile)
