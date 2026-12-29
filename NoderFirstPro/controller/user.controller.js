@@ -1,4 +1,4 @@
-const ProductModel = require("../model/product.model");
+const ProductModel = require("../model/user.model");
 const bcrypt = require('bcrypt')
 
 const signup = async (req,res) =>{

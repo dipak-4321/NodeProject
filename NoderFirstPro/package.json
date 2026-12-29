@@ -14,7 +14,10 @@
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "fs": "^0.0.1-security",
     "mongoose": "^9.13.6",
-    "morgan": "^1.12.1"
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "uuid": "^14.0.3"
   }
 }

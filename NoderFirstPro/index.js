@@ -5,8 +5,24 @@ const mongoose = require('mongoose')
 mongoose.connect(process.env.DB)
 
 const express = require('express')
+const multer = require('multer')
+const {v4: uniqueId} = require('uuid')
+const storage = multer.diskStorage({
+    destination: (req,file,next)=>{
+        console.log(file)
+        next(null,'files/')
+    },
+    filename : (req,file,next)=>{
+        const ext = file.originalname.split(".")[1]
+        newname =`${uniqueId()}.${ext}`
+        next(null,newname)
+    }
+})
+const upload = multer({storage : storage})
+
 const morgan = require('morgan')
-const { signup, login } = require('./controller/product.controller')
+const { signup, login } = require('./controller/user.controller')
+const { createFile } = require('./controller/file.controller')
 const app = express()
 app.listen(8080,console.log('server is running'))
 
@@ -17,3 +33,4 @@ app.use(express.urlencoded({extended : false}))
 
 app.post('/signup', signup)
 app.post('/login', login)
+app.post('/file',upload.single('file'),createFile)
