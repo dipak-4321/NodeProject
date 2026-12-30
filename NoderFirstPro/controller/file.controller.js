@@ -1,6 +1,7 @@
 const FileModel = require("../model/file.model");
 const fs = require("fs");
 const ProductModel = require("../model/user.model");
+const path = require('path')
 
 const createFile = async (req,res)=>{
     try{
@@ -46,8 +47,37 @@ const deleteFile = async (req,res)=>{
         }
 }
 
+const downloadFile = async (req,res) =>{
+    try{
+        const {id} = req.params
+        const fileInfo = await FileModel.findById(id)
+        
+        if(!fileInfo){
+            return res.status(404).json({message : 'file not found'})
+        }
+
+        const root = process.cwd()
+        const absolutePath = path.join(root,fileInfo.path)
+
+        res.sendFile(absolutePath, (err)=>{
+        if (err) {
+            console.log(err);
+
+            if (!res.headersSent) {
+                return res.status(500).json({
+                    message: "Download failed"
+                });
+            }
+        }   
+        })
+    }catch(err){
+        res.status(500).json({message : err.message})
+    }
+}
+
 module.exports = {
     createFile,
     fetchFile,
-    deleteFile
+    deleteFile,
+    downloadFile
 }
