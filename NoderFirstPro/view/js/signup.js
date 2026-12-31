@@ -24,6 +24,6 @@ const formSubmit = async (event)=>{
         },2000)
     }
     catch(err){
-        notify.error(err.response.data.message)
+        notify.error(err.response ? err.response.data.message : err.message)
     }
 }
