@@ -1,3 +1,10 @@
+let notify = new Notyf({
+    position : {
+        x : 'center',
+        y : 'top'
+    }
+})
+
 const formSubmit = async (event)=>{
     try{
         event.preventDefault()
@@ -10,12 +17,13 @@ const formSubmit = async (event)=>{
         }
         console.log(payload)
         const response = await axios.post('http://localhost:8080/signup',payload)
-        console.log(response)
+        console.log(response.data.message)
+        notify.success(response.data.message)
         setTimeout(()=>{
-            console.log(response.data)
+            location.href = 'index.html'
         },2000)
     }
     catch(err){
-        console.log(err.response.data)
+        notify.error(err.response.data.message)
     }
 }
