@@ -58,17 +58,12 @@ const downloadFile = async (req,res) =>{
 
         const root = process.cwd()
         const absolutePath = path.join(root,fileInfo.path)
+        console.log(absolutePath)
 
         res.sendFile(absolutePath, (err)=>{
-        if (err) {
-            console.log(err);
-
-            if (!res.headersSent) {
-                return res.status(500).json({
-                    message: "Download failed"
-                });
-            }
-        }   
+           if(err){
+            res.status(404).json({message : "failed to download"})
+           }
         })
     }catch(err){
         res.status(500).json({message : err.message})

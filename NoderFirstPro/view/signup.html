@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link
      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
-     rel="stylesheet"
-    />
+     rel="stylesheet"/>
+    <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+
     <title>Document</title>
 </head>
 <body>
@@ -17,13 +19,14 @@
                 <i class="ri-contrast-2-fill"></i>
                 <h1>Filemoon</h1>
             </div>
-            <form class="flex flex-col gap-4">
+            <form onsubmit="formSubmit(event)" class="flex flex-col gap-4">
                 <div class="flex flex-col space-y-1">
                     <label class="text-gray-600" for="name">Fullname</label>
                     <input type="text"
                     name="fullname"
                     class="p-2 border rounded outline-none"
-                    placeholder="yourname">
+                    placeholder="yourname" 
+                    required value="maihudon">
                 </div>
 
                 <div class="flex flex-col space-y-1">
@@ -31,7 +34,8 @@
                     <input type="text"
                     name="number"
                     class="p-2 border rounded outline-none"
-                    placeholder="9812345678">
+                    placeholder="9812345678"
+                    required value="998766543321">
                 </div>
 
                 <div class="flex flex-col space-y-1">
@@ -39,7 +43,8 @@
                     <input type="text"
                     name="email"
                     class="p-2 border rounded outline-none"
-                    placeholder="yourname@gmail.com">
+                    placeholder="yourname@gmail.com"
+                    required value="donnew1234@gmail.com">
                 </div>
 
                 <div class="flex flex-col space-y-1">
@@ -47,10 +52,11 @@
                     <input type="password"
                     name="password"
                     class="p-2 border rounded outline-none"
-                    placeholder="*************">
+                    placeholder="*************"
+                    required value="123456">
                 </div>
 
-                <button class="text-white hover:bg-violet-600 active:scale-105 bg-violet-500 p-2 rounded">Sign up</button>
+                <button type="submit" class="text-white hover:bg-violet-600 active:scale-105 bg-violet-500 p-2 rounded">Sign up</button>
                 <div class="flex justify-center gap-1 items-center">
                     <p class="text-sm">Already have an account?</p>
                     <a href="index.html" class="font-semibold text-blue-500">Login</a>
@@ -58,5 +64,6 @@
             </form>
         </div>
     </div>
+    <script src="js/signup.js"></script>
 </body>
 </html>

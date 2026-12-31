@@ -25,7 +25,8 @@ const productSchema = new Schema({
         type : String,
         required : true,
         trim : true,
-        maxlength : 15
+        maxlength : 15,
+        minlength : 4
     }
 },{timestamps : true})
 
